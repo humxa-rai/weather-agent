@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#071a2b">
+<title>Weather Agent | Humxa Rai</title>
+<style>
+:root{color-scheme:dark;--bg:#071a2b;--panel:#0d273b;--muted:#a5bfd0;--line:#284759;--text:#f2f8fc;--blue:#70d5ee;--mint:#9cf0c8}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 10% 0%,#204a63 0%,#071a2b 55%);color:var(--text);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}main{width:min(1050px,calc(100% - 32px));margin:auto;padding:30px 0 44px}header{display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);padding:0 0 17px}a{color:var(--blue);text-underline-offset:3px}header a{text-decoration:none}header .brand{font-weight:750;color:var(--text);font-size:19px}.brand span{color:var(--blue)}.pill{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:5px 11px;border:1px solid #32768a;color:var(--blue);border-radius:99px;background:#123748}h1{font-size:clamp(2rem,6vw,4rem);line-height:1.08;letter-spacing:-.055em;margin:24px 0 12px}h2{font-size:1.25rem;margin:0 0 12px}p{margin:0 0 12px}.lead{max-width:680px;color:var(--muted);font-size:1.06rem;margin-bottom:26px}.panel{background:linear-gradient(155deg,#102e44,#0c2335);border:1px solid var(--line);border-radius:21px;padding:22px;box-shadow:0 9px 40px #03101c22}form{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,.8fr) auto;gap:12px;align-items:end}label{display:block;font-size:.79rem;color:#c4d9e6;font-weight:650;margin-bottom:5px}input,select,button{width:100%;font:inherit;color:var(--text);padding:11px 13px;border-radius:10px;border:1px solid #426175;background:#0b2031;min-height:47px}button{cursor:pointer;border-color:transparent;background:var(--blue);color:#08212c;font-weight:800}button:hover{background:#a1e8f6}button:disabled{cursor:wait;opacity:.65}button.secondary{background:#142e40;border:1px solid #36596e;color:#d9e8f3}button.secondary:hover{background:#21445b}input:focus,select:focus,button:focus-visible,a:focus-visible{outline:3px solid #b7f3ff;outline-offset:3px}small{color:var(--muted)}.actions{display:flex;align-items:center;gap:14px;margin-top:14px}.actions button{width:auto}.status{margin:16px 0 0;color:#cce0ec;min-height:1.4em}.status.error{color:#ffd1a1}.results{display:grid;gap:18px;margin-top:18px}.place-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}.place-item{text-align:left;color:var(--text);background:#123044;border:1px solid #366078;display:grid;gap:5px;font-weight:600}.place-item:hover{background:#1b4259}.place-item span{font-size:.8rem;color:var(--muted);font-weight:400}.now{display:grid;grid-template-columns:1.05fr 1fr;gap:20px;align-items:center}.current-main{border-right:1px solid var(--line);padding-right:20px}.time{color:var(--muted);font-size:.8rem;margin-bottom:8px;overflow-wrap:anywhere}.current-temp{font-size:clamp(3rem,9vw,5rem);line-height:1;letter-spacing:-.05em;font-weight:750;margin:15px 0 4px}.condition{color:var(--mint);font-weight:650}.metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.metric{background:#071a2b88;padding:13px;border:1px solid var(--line);border-radius:13px}.metric span{display:block;font-size:.78rem;color:var(--muted);margin-bottom:3px}.metric strong{font-size:1.25rem}.forecast{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:12px}.day{background:#0b2233;border:1px solid var(--line);padding:15px;border-radius:13px}.day time{font-size:.78rem;color:#bdd3e0}.day p{margin:9px 0;color:#c8dfeb;min-height:1.5em}.temp-range{font-weight:750;font-size:1.15rem;display:block;margin:3px 0 6px}.day .rain{font-size:.8rem;color:var(--blue)}.empty{text-align:center;padding:30px;color:var(--muted)}.badge{display:inline-block;font-size:11px;font-weight:750;color:#9cf0c8;background:#0c3c38;border:1px solid #3d786e;border-radius:20px;padding:4px 10px;letter-spacing:.05em;text-transform:uppercase;margin-bottom:12px}.badge.demo{color:#ffdfb0;background:#3f3223;border-color:#7d6542}footer{font-size:.82rem;color:var(--muted);margin-top:28px;border-top:1px solid var(--line);padding-top:18px}[hidden]{display:none!important}@media(max-width:760px){main{padding-top:18px}form{grid-template-columns:1fr 1fr}form .city{grid-column:1/-1}form button{grid-column:1/-1}.now{grid-template-columns:1fr}.current-main{border-right:0;border-bottom:1px solid var(--line);padding:0 0 20px}.panel{padding:17px}.actions{align-items:flex-start;flex-direction:column;gap:9px}}@media(max-width:350px){main{width:calc(100% - 18px)}.metrics,.forecast{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+<header><a class="brand" href="https://github.com/humxa-rai">☀ <span>WEATHER</span> AGENT</a><span class="pill">Portfolio demo</span></header>
+<h1>Weather, wherever<br>you are.</h1>
+<p class="lead">Search any city to see current forecast-model estimates and the next seven days of weather. Powered by the free Open-Meteo public APIs, with no API keys.</p>
+<section class="panel" aria-label="Search for weather">
+  <form id="search-form">
+    <div class="city"><label for="city">City</label><input id="city" name="city" required minlength="2" maxlength="100" placeholder="e.g. Lahore" autocomplete="off"></div>
+    <div><label for="country">Country code (optional)</label><input id="country" name="country" placeholder="PK, GB, US" maxlength="2" pattern="[A-Za-z]{2}" title="Two-letter country code"></div>
+    <div><label for="days">Forecast length</label><select id="days" name="days"><option value="3">3 days</option><option value="1">1 day</option><option value="5">5 days</option><option value="7">7 days</option></select></div>
+    <button type="submit" id="search">Find weather</button>
+  </form>
+  <div class="actions"><button type="button" id="demo" class="secondary">Try offline demo</button><small>City names are sent to Open-Meteo only when searching live.</small></div>
+  <p class="status" id="status" role="status" aria-live="polite">Ready to search.</p>
+</section>
+<div id="results" class="results" aria-live="polite">
+  <div id="empty" class="panel empty">Enter a city to get started, or try the offline demo.</div>
+  <section class="panel" id="choices" hidden aria-labelledby="choice-heading"><h2 id="choice-heading">Choose your location</h2><p>Select the exact city you meant.</p><div class="place-list" id="place-list"></div></section>
+  <section id="weather" class="panel" hidden aria-labelledby="city-name">
+    <div class="now">
+      <div class="current-main"><span class="badge" id="mode"></span><h2 id="city-name"></h2><div class="time" id="weather-time"></div><div class="current-temp" id="temperature"></div><div class="condition" id="condition"></div></div>
+      <div class="metrics" aria-label="Weather measurements">
+        <div class="metric"><span>Feels like</span><strong id="feels"></strong></div>
+        <div class="metric"><span>Humidity</span><strong id="humidity"></strong></div>
+        <div class="metric"><span>Wind</span><strong id="wind"></strong></div>
+        <div class="metric"><span>Coordinates</span><strong id="coordinates"></strong></div>
+      </div>
+    </div>
+  </section>
+  <section id="forecast-panel" class="panel" hidden aria-labelledby="forecast-heading"><h2 id="forecast-heading">Daily forecast</h2><div id="forecast" class="forecast"></div></section>
+</div>
+<footer>
+  <p>Weather Agent · <a href="https://github.com/humxa-rai/weather-agent">View Python source and tests on GitHub</a>.</p>
+  <p>Forecast data: <a href="https://open-meteo.com/">Open-Meteo</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>); location data: <a href="https://www.geonames.org/">GeoNames</a>. Educational, non-commercial demo subject to <a href="https://open-meteo.com/en/terms">API terms</a>. Model estimates are not official warnings. Use local meteorological services for safety-critical decisions.</p>
+</footer>
+</main>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const codes = {0:"Clear sky",1:"Mainly clear",2:"Partly cloudy",3:"Overcast",45:"Fog",48:"Depositing rime fog",51:"Light drizzle",53:"Moderate drizzle",55:"Dense drizzle",56:"Light freezing drizzle",57:"Dense freezing drizzle",61:"Light rain",63:"Moderate rain",65:"Heavy rain",66:"Light freezing rain",67:"Heavy freezing rain",71:"Light snow",73:"Moderate snow",75:"Heavy snow",77:"Snow grains",80:"Light rain showers",81:"Moderate rain showers",82:"Heavy rain showers",85:"Light snow showers",86:"Heavy snow showers",95:"Thunderstorm",96:"Thunderstorm with light hail",99:"Thunderstorm with heavy hail"};
+let run = 0, active = null;
+const isNumber = value => typeof value === "number" && Number.isFinite(value);
+const numeric = (v,unit) => isNumber(v) ? (Number.isInteger(v)?String(v):v.toFixed(1))+unit : "Unavailable";
+const describe = v => isNumber(v) ? codes[v] || "Unknown (WMO "+v+")" : "Unavailable";
+const label = p => [...new Set([p.name,p.admin1,p.country].filter(Boolean))].join(", ");
+const coord = (p) => p.latitude.toFixed(2)+", "+p.longitude.toFixed(2);
+const dateLabel = d => !/^\d{4}-\d\d-\d\d$/.test(d) ? String(d) : new Intl.DateTimeFormat("en",{weekday:"short",month:"short",day:"numeric",timeZone:"UTC"}).format(new Date(d+"T12:00:00Z"));
+function status(message, error=false){$("status").textContent=message;$("status").classList.toggle("error",error);}
+function reset(){["weather","forecast-panel","choices"].forEach(id=>$(id).hidden=true);$("place-list").replaceChildren();$("forecast").replaceChildren();$("empty").hidden=false;}
+function begin(){if(active)active.abort();active=new AbortController();run++;reset();return {id:run,controller:active};}
+function end(id){if(id===run){$("search").disabled=false;active=null;}}
+function current(id){return id===run;}
+async function getJson(endpoint, params, parentSignal){
+  const url=new URL(endpoint);
+  for(const [key,value] of Object.entries(params)) url.searchParams.set(key,String(value));
+  const timeout=new AbortController();
+  const stop=()=>timeout.abort();
+  parentSignal.addEventListener("abort",stop,{once:true});
+  const timer=setTimeout(stop,15000);
+  try{
+    const response=await fetch(url,{signal:timeout.signal,headers:{Accept:"application/json"},mode:"cors"});
+    if(!response.ok)throw new Error(response.status===429?"Weather service rate limit reached. Try later.":"Weather service returned HTTP "+response.status+".");
+    const data=await response.json();
+    if(!data || typeof data!=="object" || Array.isArray(data) || data.error)throw new Error("Weather service returned an unexpected result.");
+    return data;
+  }catch(error){
+    if(error.name==="AbortError") throw new Error(parentSignal.aborted?"Request cancelled.":"The weather service timed out.");
+    if(error instanceof TypeError)throw new Error("Could not reach Open-Meteo. Check your internet connection, browser or API availability, or try offline demo.");
+    throw error;
+  }finally{clearTimeout(timer);parentSignal.removeEventListener("abort",stop);}
+}
+function showChoices(places,days){
+  $("empty").hidden=true;
+  $("choices").hidden=false;
+  for(const p of places){
+    const btn=document.createElement("button");
+    btn.type="button";btn.className="place-item";
+    const title=document.createElement("strong");title.textContent=label(p);
+    const detail=document.createElement("span");detail.textContent=coord(p);
+    btn.append(title,detail);btn.addEventListener("click",()=>loadForecast(p,days));
+    $("place-list").append(btn);
+  }
+  $("place-list").querySelector("button")?.focus();
+}
+async function search(event){
+  event.preventDefault();
+  const name=$("city").value.trim(), country=$("country").value.trim().toUpperCase(), days=Number($("days").value);
+  if(name.length<2){status("Please enter a city name with at least two characters.",true);return;}
+  if(country && !/^[A-Z]{2}$/.test(country)){status("Please use a two-letter country code.",true);return;}
+  const {id,controller}=begin();
+  $("search").disabled=true;status("Finding matching cities…");
+  try{
+    const params={name,count:10,language:"en",format:"json"};
+    if(country)params.countryCode=country;
+    const data=await getJson("https://geocoding-api.open-meteo.com/v1/search",params,controller.signal);
+    if(!current(id))return;
+    const list=Array.isArray(data.results)?data.results.filter(p=>typeof p.name==="string"&&isNumber(p.latitude)&&isNumber(p.longitude)&&Math.abs(p.latitude)<=90&&Math.abs(p.longitude)<=180):[];
+    const places=list.filter((p,i)=>list.findIndex(q=>label(q)===label(p)&&q.latitude===p.latitude&&q.longitude===p.longitude)===i);
+    if(!places.length){status("No matching locations found. Check the spelling or country code.",true);return;}
+    if(places.length===1){loadForecast(places[0],days);return;}
+    showChoices(places,days);status("Multiple matches. Select the intended city.");
+  }catch(e){if(current(id))status(e.message+" The offline demo is available without internet.",true);}
+  finally{end(id);}
+}
+async function loadForecast(place,days){
+  const {id,controller}=begin();
+  $("search").disabled=true;status("Fetching weather for "+label(place)+"…");
+  try{
+    const forecast=await getJson("https://api.open-meteo.com/v1/forecast",{
+      latitude:place.latitude,longitude:place.longitude,current:"temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m",
+      daily:"weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max",timezone:"auto",forecast_days:days,temperature_unit:"celsius",wind_speed_unit:"kmh"
+    },controller.signal);
+    if(current(id)){render(place,forecast,false);status("Live forecast loaded.");}
+  }catch(e){if(current(id))status(e.message+" Try the offline demo.",true);}
+  finally{end(id);}
+}
+function render(place,data,offline){
+  const c=data.current,d=data.daily;
+  if(!c||!d||!Array.isArray(d.time)||!d.time.length)throw new Error("Weather data is incomplete.");
+  $("empty").hidden=true;
+  $("weather").hidden=false;$("forecast-panel").hidden=false;
+  $("mode").textContent=offline?"Offline · fictional":"Live API · model forecast";$("mode").classList.toggle("demo",offline);
+  $("city-name").textContent=label(place);$("weather-time").textContent="Local forecast time: "+(c.time||"unavailable")+" ("+(data.timezone||"timezone unavailable")+")";
+  $("temperature").textContent=numeric(c.temperature_2m," °C");$("condition").textContent=describe(c.weather_code);
+  $("feels").textContent=numeric(c.apparent_temperature," °C");$("humidity").textContent=numeric(c.relative_humidity_2m,"%");$("wind").textContent=numeric(c.wind_speed_10m," km/h");$("coordinates").textContent=coord(place);
+  $("forecast").replaceChildren();
+  const daily=(key,i)=>Array.isArray(d[key])?d[key][i]:null;
+  d.time.forEach((date,i)=>{
+    let card=document.createElement("article");card.className="day";
+    let time=document.createElement("time");time.dateTime=date;time.textContent=dateLabel(date);
+    let condition=document.createElement("p");condition.textContent=describe(daily("weather_code",i));
+    let temp=document.createElement("strong");temp.className="temp-range";temp.textContent=numeric(daily("temperature_2m_min",i),"°")+" / "+numeric(daily("temperature_2m_max",i),"°C");
+    let rain=document.createElement("span");rain.className="rain";rain.textContent="Max rain: "+numeric(daily("precipitation_probability_max",i),"%");
+    card.append(time,condition,temp,rain);$("forecast").append(card);
+  });
+}
+function demo(){
+  const {id}=begin();end(id);
+  const days=Number($("days").value)||3;
+  const place={name:"Demo City",admin1:"Example Region",country:"Example Country",latitude:30.0,longitude:70.0};
+  const forecast={timezone:"UTC",current:{time:"2025-01-01T12:00",temperature_2m:24,apparent_temperature:25,relative_humidity_2m:50,weather_code:2,wind_speed_10m:12},daily:{
+    time:Array.from({length:days},(_,i)=>"2025-01-0"+(i+1)),weather_code:[2,61,0,3,1,80,0].slice(0,days),temperature_2m_min:[17,18,16,13,14,12,11].slice(0,days),temperature_2m_max:[26,24,25,24,22,20,25].slice(0,days),precipitation_probability_max:[15,80,5,30,10,70,0].slice(0,days)
+  }};
+  render(place,forecast,true);status("Offline demo shows synthetic example weather — no network request was made.");
+}
+$("search-form").addEventListener("submit",search);$("demo").addEventListener("click",demo);
+</script>
+</body>
+</html>
